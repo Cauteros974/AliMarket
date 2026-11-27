@@ -84,7 +84,19 @@ export default function NotificationsScreen() {
                         unread && styles.unreadIcon,
                     ]}
                 >
-                    <Ionicons />
+                    <Ionicons 
+                        name="notifications-outline"
+                        size={12}
+                        color={unread ? colors.primary : colors.muted}
+                    />
+                </View>
+
+                <View>
+                    <View>
+                        <Text>
+                            {item.title}
+                        </Text>
+                    </View>
                 </View>
             </Pressable>
         )
