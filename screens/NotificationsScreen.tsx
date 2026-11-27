@@ -248,30 +248,16 @@ export default function NotificationsScreen() {
                             <Text style={styles.sectionTitle}>
                                 Recent activity
                             </Text>
+
+                            <Text style={styles.sectionCount}>
+                                {notifications.length} messages
+                            </Text>
                         </View>
                     </View>
                 }
                 ListEmptyComponent={
-                    <View style={styles.emptyState}>
-                        <Ionicons name="notifications-outline" size={48} color={colors.primary} />
-                        <Text style={styles.emptyTitle}>No notifications</Text>
-                        <Text style={styles.emptyText}>Sales and order updates will appear here.</Text>
-                    </View>
+                       
                 }
-                renderItem={({item}) => (
-                    <Pressable 
-                        onPress={() => markNotificationRead(item.id)}
-                        style={[styles.card, !item.read && styles.unreadCard]}
-                    >
-                        <View style={styles.rowBetween}>
-                            <Text style={styles.cardTitle}>{item.title}</Text>
-                            {!item.read ? <View style={styles.date}/> : null}
-                        </View>
-
-                        <Text style={styles.message}>{item.message}</Text>
-                        <Text style={styles.date}>{formatDate(item.date)}</Text>
-                    </Pressable>
-                )}
             />
         </SafeAreaView>
     );
