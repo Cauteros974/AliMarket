@@ -186,6 +186,12 @@ export default function NotificationsScreen() {
                                     color={colors.primary}
                                 />
                             </View>
+
+                            <View style={styles.summaryInfo}>
+                                <Text style={styles.summaryValue}>
+                                    {unreadCount}
+                                </Text>
+                            </View>
                         </View>
                     </View>
                 }
