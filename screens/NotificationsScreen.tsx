@@ -157,6 +157,14 @@ export default function NotificationsScreen() {
                                     Stay updated with AliMarket
                                 </Text>
                             </View>
+
+                            <View style={styles.headerIcon}>
+                                <Ionicons
+                                    name="notifications-outline"
+                                    size={24}
+                                    color={colors.primary}
+                                />
+                            </View>
                         </View>
                     </View>
                 }
