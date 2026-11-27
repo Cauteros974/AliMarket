@@ -198,6 +198,16 @@ export default function NotificationsScreen() {
                             </View>
 
                             <View style={styles.summaryDivider} />
+
+                            <View style={styles.summaryInfo}>
+                                <Text style={styles.summaryValue}>
+                                    {notifications.length}
+                                </Text>
+
+                                <Text style={styles.summaryLabel}>
+                                    Total messages
+                                </Text>
+                            </View>
                         </View>
                     </View>
                 }
