@@ -72,8 +72,18 @@ export default function NotificationsScreen() {
                         markNotificationRead(item.id);
                     }
                 }}
+                style={({ pressed }) => [
+                    styles.notificationCard,
+                    unread && styles.unreadCard,
+                    pressed && styles.pressedCard,
+                ]}
             >
-                <View>
+                <View
+                    style={[
+                        styles.notificationIcon,
+                        unread && styles.unreadIcon,
+                    ]}
+                >
                     <Ionicons />
                 </View>
             </Pressable>
