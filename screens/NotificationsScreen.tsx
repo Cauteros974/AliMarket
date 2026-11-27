@@ -164,6 +164,16 @@ export default function NotificationsScreen() {
                                     size={24}
                                     color={colors.primary}
                                 />
+
+                                {unreadCount > 0 && (
+                                    <View style={styles.headerBadge}>
+                                        <Text style={styles.headerBadgeText}>
+                                            {unreadCount > 99
+                                                ? "99+"
+                                                : unreadCount}
+                                        </Text>
+                                    </View>
+                                )}
                             </View>
                         </View>
                     </View>
