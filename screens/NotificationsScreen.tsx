@@ -1,7 +1,7 @@
 import { Ionicons } from "@expo/vector-icons";
 import * as Notifications from "expo-notifications";
 import { useState } from "react";
-import { FlatList, Pressable, StyleSheet, Text, View } from "react-native";
+import { ActivityIndicator, Alert, FlatList, Pressable, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useShopStore } from "../store/useShopStore";
 import { colors } from "../theme/colors";
@@ -24,6 +24,14 @@ export default function NotificationsScreen() {
 
             const permission =
                 await Notifications.requestPermissionsAsync();
+
+            if (!permission.granted) {
+                Alert.alert(
+                    "Permission required",
+                    "Allow notifications in your device settings to receive the demo push."
+                );
+                return;
+            }
         }
 
         const permission = await Notifications.requestPermissionsAsync();
