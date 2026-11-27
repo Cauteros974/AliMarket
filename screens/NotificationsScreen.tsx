@@ -107,13 +107,17 @@ export default function NotificationsScreen() {
                         {item.message}
                     </Text>
 
-                    <View>
-                        <View>
+                    <View style={styles.notificationFooter}>
+                        <View style={styles.dateRow}>
                             <Ionicons 
                                 name="time-outline"
                                 size={13}
                                 color={colors.muted}
                             />
+
+                            <Text style={styles.dateText}>
+                                {formatDate(item.date)}
+                            </Text>
                         </View>
                     </View>
                 </View>
