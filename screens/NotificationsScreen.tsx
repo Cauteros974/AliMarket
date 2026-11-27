@@ -41,6 +41,11 @@ export default function NotificationsScreen() {
                 },
                 trigger: null,
             });
+
+            Alert.alert(
+                "Notification sent",
+                "Your demo push notification was scheduled successfully."
+            );
         }
 
         const permission = await Notifications.requestPermissionsAsync();
