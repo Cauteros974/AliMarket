@@ -58,6 +58,22 @@ export default function NotificationsScreen() {
         }
     }
 
+    function renderNotification ({
+        item, 
+    } : {
+        item: (typeof notifications)[number];
+    }) {
+        const unread = !item.read;
+        
+        return (
+            <Pressable>
+                <View>
+                    <Ionicons />
+                </View>
+            </Pressable>
+        )
+    }
+
     return(
         <SafeAreaView style={styles.safeArea}>
             <FlatList 
