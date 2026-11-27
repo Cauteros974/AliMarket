@@ -46,6 +46,8 @@ export default function NotificationsScreen() {
                 "Notification sent",
                 "Your demo push notification was scheduled successfully."
             );
+        } catch (error) {
+            console.error("Demo notification error:", error);
         }
 
         const permission = await Notifications.requestPermissionsAsync();
