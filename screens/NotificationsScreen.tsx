@@ -256,14 +256,18 @@ export default function NotificationsScreen() {
                     </View>
                 }
                 ListEmptyComponent={
-                    <View>
-                        <View>
+                    <View style={styles.emptyState}>
+                        <View style={styles.emptyIcon}>
                             <Ionicons 
                                 name="notifications-off-outline"
-                                size={20}
+                                size={43}
                                 color={colors.primary}
                             />
                         </View>
+
+                        <Text style={styles.emptyTitle}>
+                            No notifications yet
+                        </Text>
                     </View>   
                 }
             />
