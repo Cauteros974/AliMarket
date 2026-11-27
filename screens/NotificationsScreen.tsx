@@ -48,6 +48,13 @@ export default function NotificationsScreen() {
             );
         } catch (error) {
             console.error("Demo notification error:", error);
+
+            Alert.alert(
+                "Something went wrong",
+                "The demo notification could not be sent."
+            );
+        } finally {
+            setSendingPush(false);
         }
 
         const permission = await Notifications.requestPermissionsAsync();
