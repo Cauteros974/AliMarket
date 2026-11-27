@@ -32,6 +32,13 @@ export default function NotificationsScreen() {
                 );
                 return;
             }
+
+            await Notifications.scheduleNotificationAsync({
+                content: {
+                    title: "AliMarket sale",
+                },
+                trigger: null,
+            });
         }
 
         const permission = await Notifications.requestPermissionsAsync();
