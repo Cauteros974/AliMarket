@@ -256,7 +256,15 @@ export default function NotificationsScreen() {
                     </View>
                 }
                 ListEmptyComponent={
-                       
+                    <View>
+                        <View>
+                            <Ionicons 
+                                name="notifications-off-outline"
+                                size={20}
+                                color={colors.primary}
+                            />
+                        </View>
+                    </View>   
                 }
             />
         </SafeAreaView>
