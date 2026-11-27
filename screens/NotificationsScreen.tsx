@@ -235,9 +235,19 @@ export default function NotificationsScreen() {
                                             size={17}
                                             color={colors.white}
                                         />
+
+                                        <Text style={styles.pushButtonText}>
+                                            Send
+                                        </Text>
                                     </>
                                 )}
                             </Pressable>
+                        </View>
+
+                        <View style={styles.sectionHeader}>
+                            <Text style={styles.sectionTitle}>
+                                Recent activity
+                            </Text>
                         </View>
                     </View>
                 }
