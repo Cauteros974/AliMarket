@@ -139,7 +139,12 @@ export default function NotificationsScreen() {
             <FlatList 
                 data={notifications}
                 keyExtractor={(item) => item.id}
-                contentContainerStyle={styles.content}
+                renderItem={renderNotification}
+                showsVerticalScrollIndicator={false}
+                contentContainerStyle={[
+                    styles.content,
+                    notifications.length === 0 && styles.emptyContent,
+                ]}
                 ListHeaderComponent={
                     <View>
                         <Text style={styles.title}>Notifications</Text>
