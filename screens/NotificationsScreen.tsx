@@ -268,6 +268,10 @@ export default function NotificationsScreen() {
                         <Text style={styles.emptyTitle}>
                             No notifications yet
                         </Text>
+
+                        <Text style={styles.emptyText}>
+                            Sales, promotions and order updates will appear here.
+                        </Text>
                     </View>   
                 }
             />
