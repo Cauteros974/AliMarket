@@ -147,6 +147,7 @@ export default function NotificationsScreen() {
                 ]}
                 ListHeaderComponent={
                     <View>
+                        {/* Header */}
                         <View style={styles.header}>
                             <View>
                                 <Text style={styles.title}>
@@ -174,6 +175,16 @@ export default function NotificationsScreen() {
                                         </Text>
                                     </View>
                                 )}
+                            </View>
+                        </View>
+
+                        <View style={styles.summaryCard}>
+                            <View style={styles.summaryIcon}>
+                                <Ionicons
+                                    name="mail-unread-outline"
+                                    size={22}
+                                    color={colors.primary}
+                                />
                             </View>
                         </View>
                     </View>
