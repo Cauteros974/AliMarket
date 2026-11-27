@@ -147,8 +147,8 @@ export default function SettingsScreen() {
                     })}
                 </View>
 
-                <View>
-                    <Text>
+                <View style={styles.sectionHeader}>
+                    <Text style={[styles.sectionTitle, { color: palette.text }]}>
                         Seasonal theme
                     </Text>
                 </View>
