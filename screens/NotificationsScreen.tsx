@@ -191,7 +191,13 @@ export default function NotificationsScreen() {
                                 <Text style={styles.summaryValue}>
                                     {unreadCount}
                                 </Text>
+
+                                <Text style={styles.summaryLabel}>
+                                    Unread notifications
+                                </Text>
                             </View>
+
+                            <View style={styles.summaryDivider} />
                         </View>
                     </View>
                 }
