@@ -106,6 +106,16 @@ export default function NotificationsScreen() {
                     <Text style={styles.notificationMessage}>
                         {item.message}
                     </Text>
+
+                    <View>
+                        <View>
+                            <Ionicons 
+                                name="time-outline"
+                                size={13}
+                                color={colors.muted}
+                            />
+                        </View>
+                    </View>
                 </View>
             </Pressable>
         )
