@@ -86,14 +86,17 @@ export default function NotificationsScreen() {
                 >
                     <Ionicons 
                         name="notifications-outline"
-                        size={12}
+                        size={21}
                         color={unread ? colors.primary : colors.muted}
                     />
                 </View>
 
-                <View>
+                <View style={styles.notificationContent}>
                     <View>
-                        <Text>
+                        <Text
+                            numberOfLines={2}
+                            style={styles.notificationTitle}
+                        >
                             {item.title}
                         </Text>
                     </View>
