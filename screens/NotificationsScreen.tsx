@@ -1,5 +1,6 @@
 import { Ionicons } from "@expo/vector-icons";
 import * as Notifications from "expo-notifications";
+import { useState } from "react";
 import { FlatList, Pressable, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useShopStore } from "../store/useShopStore";
@@ -9,8 +10,22 @@ import { formatDate } from "../utils/format";
 export default function NotificationsScreen() {
     const notifications = useShopStore((state) => state.notifications);
     const markNotificationRead = useShopStore((state) => state.markNotificationRead);
+    const [sendingPush, setSendingPush] = useState(false);
+
+    const unreadCount = notifications.filter(
+        (item) => !item.read
+    ).length;
 
     async function sendDemoPush() {
+        if (sendingPush) return;
+
+        try {
+            setSendingPush(true);
+
+            const permission =
+                await Notifications.requestPermissionsAsync();
+        }
+
         const permission = await Notifications.requestPermissionsAsync();
         if(!permission.granted) return;
 
