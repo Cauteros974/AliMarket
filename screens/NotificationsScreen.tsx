@@ -66,7 +66,13 @@ export default function NotificationsScreen() {
         const unread = !item.read;
         
         return (
-            <Pressable>
+            <Pressable
+                onPress={() => {
+                    if (unread) {
+                        markNotificationRead(item.id);
+                    }
+                }}
+            >
                 <View>
                     <Ionicons />
                 </View>
