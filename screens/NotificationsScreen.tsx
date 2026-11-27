@@ -210,6 +210,7 @@ export default function NotificationsScreen() {
                             </View>
                         </View>
 
+                        {/* Demo push */}
                         <View style={styles.pushCard}>
                             <View style={styles.pushInfo}>
                                 <Text style={styles.pushTitle}>
@@ -220,6 +221,23 @@ export default function NotificationsScreen() {
                                     Send a sample push notification to your device.
                                 </Text>
                             </View>
+
+                            <Pressable>
+                                {sendingPush ? (
+                                    <ActivityIndicator
+                                        color={colors.white}
+                                        size="small"
+                                    />
+                                ) : (
+                                    <>
+                                        <Ionicons
+                                            name="paper-plane-outline"
+                                            size={20}
+                                            color={colors.white}
+                                        />
+                                    </>
+                                )}
+                            </Pressable>
                         </View>
                     </View>
                 }
