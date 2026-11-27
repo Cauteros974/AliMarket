@@ -56,17 +56,6 @@ export default function NotificationsScreen() {
         } finally {
             setSendingPush(false);
         }
-
-        const permission = await Notifications.requestPermissionsAsync();
-        if(!permission.granted) return;
-
-        await Notifications.scheduleNotificationAsync({
-            content: {
-                 title: "AliMarket sale",
-                 body: "Your demo push notification is working.",
-            },
-            trigger: null,
-        });
     }
 
     return(
