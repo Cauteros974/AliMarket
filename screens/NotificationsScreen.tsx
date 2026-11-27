@@ -232,7 +232,7 @@ export default function NotificationsScreen() {
                                     <>
                                         <Ionicons
                                             name="paper-plane-outline"
-                                            size={20}
+                                            size={17}
                                             color={colors.white}
                                         />
                                     </>
