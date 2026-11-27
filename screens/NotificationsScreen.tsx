@@ -119,6 +119,15 @@ export default function NotificationsScreen() {
                                 {formatDate(item.date)}
                             </Text>
                         </View>
+
+                        <Text
+                            style={[
+                                styles.readLabel,
+                                unread && styles.unreadLabel,
+                            ]}
+                        >
+                            {unread ? "New" : "Read"}
+                        </Text>
                     </View>
                 </View>
             </Pressable>
