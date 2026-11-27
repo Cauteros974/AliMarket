@@ -147,10 +147,17 @@ export default function NotificationsScreen() {
                 ]}
                 ListHeaderComponent={
                     <View>
-                        <Text style={styles.title}>Notifications</Text>
-                        <Pressable onPress={sendDemoPush} style={styles.pushButton}>
-                            <Text style={styles.pushText}>Send demo push</Text>
-                        </Pressable>
+                        <View style={styles.header}>
+                            <View>
+                                <Text style={styles.title}>
+                                    Notifications
+                                </Text>
+
+                                <Text style={styles.subtitle}>
+                                    Stay updated with AliMarket
+                                </Text>
+                            </View>
+                        </View>
                     </View>
                 }
                 ListEmptyComponent={
