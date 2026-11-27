@@ -1,266 +1,281 @@
+
 import { Ionicons } from "@expo/vector-icons";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useShopStore } from "../store/useShopStore";
 import { colors } from "../theme/colors";
-import { AppTheme, Locale } from "../types/shop";
+import type { AppTheme, Locale } from "../types/shop";
 import SeasonalThemeSettings from "../components/SeasonalThemeSettings";
 
-const locales: {label: string, value: Locale, flag: string}[] = [
-    { label: "English", value: "en", flag: "EN" },
-    { label: "Українська", value: "uk", flag: "UA" },
-    { label: "Deutsch", value: "de", flag: "DE" },
-    { label: "Français", value: "fr", flag: "FR" },
-]
+const locales: { label: string; value: Locale; flag: string }[] = [
+  { label: "English", value: "en", flag: "EN" },
+  { label: "Українська", value: "uk", flag: "UA" },
+  { label: "Deutsch", value: "de", flag: "DE" },
+  { label: "Français", value: "fr", flag: "FR" },
+];
 
 export default function SettingsScreen() {
+  const theme = useShopStore((state) => state.theme);
+  const locale = useShopStore((state) => state.locale);
+  const setTheme = useShopStore((state) => state.setTheme);
+  const setLocale = useShopStore((state) => state.setLocale);
+  const showToast = useShopStore((state) => state.showToast);
 
-    const theme = useShopStore((state) => state.theme);
-    const locale = useShopStore((state) => state.locale);
+  const isDark = theme === "dark";
 
-    const setTheme = useShopStore((state) => state.setTheme);
-    const setLocale = useShopStore((state) => state.setLocale);
-    const showToast = useShopStore((state) => state.showToast);
+  const palette = {
+    background: isDark ? "#111827" : colors.background,
+    surface: isDark ? "#1F2937" : colors.surface,
+    text: isDark ? "#F9FAFB" : colors.text,
+    muted: isDark ? "#CBD5E1" : colors.muted,
+    border: isDark ? "#374151" : colors.border,
+    selected: isDark ? "#38265A" : colors.surfaceSoft,
+  };
 
-    const isDark = theme === "dark";
+  function changeTheme(value: AppTheme) {
+    if (value === theme) return;
 
-    const palette = {
-        background: isDark ? "#111827" : colors.background,
-        surface: isDark ? "#1F2937" : colors.surface,
-        text: isDark ? "#F9FAFB" : colors.text,
-        muted: isDark ? "#CBD5E1" : colors.muted,
-        border: isDark ? "#374151" : colors.border,
-        selected: isDark ? "#38265A" : colors.surfaceSoft,
-    };
+    setTheme(value);
+    showToast(
+      `${value === "dark" ? "Dark" : "Light"} theme selected`,
+      "info"
+    );
+  }
 
-    function changeTheme(value: AppTheme) {
-        if (value === theme) return;
+  function changeLocale(value: Locale) {
+    if (value === locale) return;
 
-        setTheme(value);
-        showToast(
-            `${value === "dark" ? "Dark" : "Light"} theme selected`,
-            "info"
-        );
-    }
+    setLocale(value);
+    showToast("Language preference saved", "info");
+  }
 
-    function changeLocale(value: Locale) {
-        if (value === locale) return;
-        
-        setLocale(value);
-        showToast("Language preference saved", "info");
-    }
+  return (
+    <SafeAreaView
+      style={[styles.safeArea, { backgroundColor: palette.background }]}
+      edges={["top"]}
+    >
+      <ScrollView
+        contentContainerStyle={styles.content}
+        showsVerticalScrollIndicator={false}
+      >
+        <View style={styles.header}>
+          <View>
+            <Text style={[styles.eyebrow, { color: colors.primary }]}>
+              PERSONALIZE
+            </Text>
+            <Text style={[styles.title, { color: palette.text }]}>
+              Settings
+            </Text>
+            <Text style={[styles.description, { color: palette.muted }]}>
+              Make AliMarket feel like yours.
+            </Text>
+          </View>
 
-    return(
-        <SafeAreaView style={[styles.safeArea, { backgroundColor: palette.background }]} edges={["top"]}>
-            <ScrollView contentContainerStyle={styles.content}>
-                <View style={styles.header}>
-                    <View>
-                        <Text style={[styles.eyebrow, { color: colors.primary }]}>
-                            PERSONALIZE
-                        </Text>
-                        <Text style={[styles.title, { color: palette.text }]}>
-                            Settings
-                        </Text>
-                        <Text style={[styles.description, { color: palette.muted }]}></Text><Text>
-                            Make AliMarket feel like yours.
-                        </Text>
-                    </View>
+          <View
+            style={[
+              styles.headerIcon,
+              { backgroundColor: palette.selected },
+            ]}
+          >
+            <Ionicons
+              name="settings-outline"
+              size={25}
+              color={colors.primary}
+            />
+          </View>
+        </View>
 
-                    <View
-                        style={[
-                            styles.headerIcon,
-                            { backgroundColor: palette.selected },
-                        ]}
-                    >
-                        <Ionicons 
-                            name="settings-outline"
-                            size={20}
-                            color={colors.primary}
-                        />
-                    </View>
+        {/* Appearance */}
+        <View style={styles.sectionHeader}>
+          <Text style={[styles.sectionTitle, { color: palette.text }]}>
+            Appearance
+          </Text>
+          <Text style={[styles.sectionHint, { color: palette.muted }]}>
+            Theme
+          </Text>
+        </View>
+
+        <View style={styles.themeRow}>
+          {(["light", "dark"] as AppTheme[]).map((item) => {
+            const selected = theme === item;
+            const darkOption = item === "dark";
+
+            return (
+              <Pressable
+                key={item}
+                accessibilityRole="button"
+                accessibilityState={{ selected }}
+                onPress={() => changeTheme(item)}
+                style={[
+                  styles.themeOption,
+                  {
+                    backgroundColor: palette.surface,
+                    borderColor: selected ? colors.primary : palette.border,
+                  },
+                  selected && styles.themeOptionSelected,
+                ]}
+              >
+                <View
+                  style={[
+                    styles.themeIcon,
+                    {
+                      backgroundColor: darkOption ? "#29233B" : "#FFF0C2",
+                    },
+                  ]}
+                >
+                  <Ionicons
+                    name={darkOption ? "moon" : "sunny"}
+                    size={22}
+                    color={darkOption ? "#C4B5FD" : "#D97706"}
+                  />
                 </View>
 
-                {/* Appearance */}
-                <View style={styles.sectionHeader}>
-                    <Text style={[styles.sectionTitle, { color: palette.text }]}>
-                        Appearance
-                    </Text>
-                    <Text style={[styles.sectionHint, { color: palette.muted }]}>
-                        Theme
-                    </Text>
-                </View>
-
-                <View style={[styles.themeRow]}>
-                    {(["light", "dark"] as AppTheme[]).map((item) => {
-                        const selected = theme === item;
-                        const darkOption = item === "dark";
-                        
-                        return (
-                            <Pressable
-                                key={item}
-                                accessibilityRole="button"
-                                accessibilityState={{ selected }}
-                                onPress={() => changeTheme(item)}
-                                style={[
-                                    styles.themeOption,
-                                    {
-                                        backgroundColor: palette.surface,
-                                        borderColor: selected ? colors.primary : palette.border,
-                                    },
-                                    selected && styles.themeOptionSelected,
-                                ]}
-                            >
-                                <View
-                                    style={[
-                                        styles.themeIcon,
-                                        {
-                                            backgroundColor: darkOption ? "#29233B" : "#FFF0C2",
-                                        }
-                                    ]}
-                                >
-                                    <Ionicons 
-                                        name={darkOption ? "moon" : "sunny"}
-                                        size={22}
-                                        color={darkOption ? "#C4B5FD" : "#D97706"}
-                                    />
-                                </View>
-
-                                <View style={styles.themeTextContainer}>
-                                    <Text style={[styles.themeName, { color: palette.text }]}>
-                                        {darkOption ? "Dark mode" : "Light mode"}
-                                    </Text>
-                                    <Text style={[styles.themeDescription, { color: palette.muted }]}>
-                                        {darkOption ? "Easy on the eyes" : "Bright and clean"}
-                                    </Text>
-                                </View>
-
-                                <View
-                                    style={[
-                                        styles.radioOuter,
-                                        { borderColor: selected ? colors.primary : palette.border },
-                                    ]}
-                                >
-                                    {selected && <View style={styles.radioInner} />}
-                                </View>
-                            </Pressable>
-                        );
-                    })}
-                </View>
-
-                <View style={styles.sectionHeader}>
-                    <Text style={[styles.sectionTitle, { color: palette.text }]}>
-                        Seasonal theme
-                    </Text>
+                <View style={styles.themeTextContainer}>
+                  <Text style={[styles.themeName, { color: palette.text }]}>
+                    {darkOption ? "Dark mode" : "Light mode"}
+                  </Text>
+                  <Text style={[styles.themeDescription, { color: palette.muted }]}>
+                    {darkOption ? "Easy on the eyes" : "Bright and clean"}
+                  </Text>
                 </View>
 
                 <View
-                    style={[
-                        styles.card,
-                        {
-                            backgroundColor: palette.surface,
-                            borderColor: palette.border,
-                        },
-                    ]}
+                  style={[
+                    styles.radioOuter,
+                    { borderColor: selected ? colors.primary : palette.border },
+                  ]}
                 >
-                    <View style={styles.cardHeading}>
-                        <View
-                            style={[
-                                styles.cardIcon,
-                                { backgroundColor: palette.selected },
-                            ]}
-                        >
-                            <Ionicons 
-                                name="color-palette-outline"
-                                size={20}
-                                color={colors.primary}
-                            />
-                        </View>
+                  {selected && <View style={styles.radioInner} />}
+                </View>
+              </Pressable>
+            );
+          })}
+        </View>
 
-                        <View style={styles.cardHeadingText}>
-                            <Text style={[styles.cardTitle, { color: palette.text }]}>
-                                Special occasions
-                            </Text>
-                            <Text style={[styles.cardDescription, { color: palette.muted }]}>
-                                Customize the seasonal appearance.
-                            </Text>
-                        </View>
-                    </View>
+        {/* Seasonal appearance */}
+        <View style={styles.sectionHeader}>
+          <Text style={[styles.sectionTitle, { color: palette.text }]}>
+            Seasonal theme
+          </Text>
+        </View>
 
-                    <SeasonalThemeSettings />
+        <View
+          style={[
+            styles.card,
+            {
+              backgroundColor: palette.surface,
+              borderColor: palette.border,
+            },
+          ]}
+        >
+          <View style={styles.cardHeading}>
+            <View
+              style={[
+                styles.cardIcon,
+                { backgroundColor: palette.selected },
+              ]}
+            >
+              <Ionicons
+                name="color-palette-outline"
+                size={21}
+                color={colors.primary}
+              />
+            </View>
+
+            <View style={styles.cardHeadingText}>
+              <Text style={[styles.cardTitle, { color: palette.text }]}>
+                Special occasions
+              </Text>
+              <Text style={[styles.cardDescription, { color: palette.muted }]}>
+                Customize the seasonal appearance.
+              </Text>
+            </View>
+          </View>
+
+          <SeasonalThemeSettings />
+        </View>
+
+        {/* Language */}
+        <View style={styles.sectionHeader}>
+          <Text style={[styles.sectionTitle, { color: palette.text }]}>
+            Language
+          </Text>
+          <Text style={[styles.sectionHint, { color: palette.muted }]}>
+            {locales.find((item) => item.value === locale)?.label ?? "Select"}
+          </Text>
+        </View>
+
+        <View
+          style={[
+            styles.card,
+            {
+              backgroundColor: palette.surface,
+              borderColor: palette.border,
+            },
+          ]}
+        >
+          {locales.map((item, index) => {
+            const selected = locale === item.value;
+
+            return (
+              <Pressable
+                key={item.value}
+                accessibilityRole="button"
+                accessibilityState={{ selected }}
+                onPress={() => changeLocale(item.value)}
+                style={[
+                  styles.localeItem,
+                  index !== locales.length - 1 && {
+                    borderBottomWidth: StyleSheet.hairlineWidth,
+                    borderBottomColor: palette.border,
+                  },
+                ]}
+              >
+                <View
+                  style={[
+                    styles.localeBadge,
+                    { backgroundColor: selected ? palette.selected : palette.background },
+                  ]}
+                >
+                  <Text
+                    style={[
+                      styles.localeBadgeText,
+                      { color: selected ? colors.primary : palette.muted },
+                    ]}
+                  >
+                    {item.flag}
+                  </Text>
                 </View>
 
-                <View style={styles.sectionHeader}>
-                    <Text style={[styles.sectionTitle, { color: palette.text }]}>
-                        Language
-                    </Text>
-                    <Text style={[styles.sectionHint, { color: palette.muted }]}>
-                        {locales.find((item) => item.value === locale)?.label ?? "Select"}
-                    </Text>
-                </View>
+                <Text style={[styles.localeText, { color: palette.text }]}>
+                  {item.label}
+                </Text>
 
-                <View>
-                    {locales.map((item, index) => {
-                        const selected = locale === item.value;
+                {selected && (
+                  <Ionicons
+                    name="checkmark-circle"
+                    size={22}
+                    color={colors.primary}
+                  />
+                )}
+              </Pressable>
+            );
+          })}
+        </View>
 
-                        return(
-                            <Pressable
-                                key={item.value}
-                                accessibilityRole="button"
-                                accessibilityState={{ selected }}
-                                onPress={() => changeLocale(item.value)}
-                                style={[
-                                    styles.localeItem,
-                                    index !== locales.length - 1 && {
-                                        borderBottomWidth: StyleSheet.hairlineWidth,
-                                        borderBottomColor: palette.border,
-                                    },
-                                ]}
-                            >
-                                <View
-                                    style={[
-                                        styles.localeBadge,
-                                        { backgroundColor: selected ? palette.selected : palette.background },
-                                    ]}
-                                >
-                                    <Text
-                                        style={[
-                                            styles.localeBadgeText,
-                                            { color: selected ? colors.primary : palette.muted },
-                                        ]}
-                                    >
-                                        {item.flag}
-                                    </Text>
-                                </View>
-
-                                <Text style={[styles.localeText, { color: palette.text }]}>
-                                    {item.label}
-                                </Text>
-
-                                {selected && (
-                                    <Ionicons 
-                                        name="checkmark-circle"
-                                        size={22}
-                                        color={colors.primary}
-                                    />
-                                )}
-                            </Pressable>
-                        )
-                    })}
-                </View>
-
-                <View style={styles.footer}>
-                    <Ionicons
-                        name="shield-checkmark-outline"
-                        size={20}
-                        color={colors.muted}
-                    />
-                    <Text style={[styles.footerText, { color: palette.muted }]}>
-                        Your preferences are stored locally.
-                    </Text>
-                </View>
-            </ScrollView>
-        </SafeAreaView>
-    );
+        <View style={styles.footer}>
+          <Ionicons
+            name="shield-checkmark-outline"
+            size={16}
+            color={palette.muted}
+          />
+          <Text style={[styles.footerText, { color: palette.muted }]}>
+            Your preferences are stored locally.
+          </Text>
+        </View>
+      </ScrollView>
+    </SafeAreaView>
+  );
 }
 
 const styles = StyleSheet.create({
