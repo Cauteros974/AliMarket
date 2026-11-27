@@ -284,82 +284,302 @@ const styles = StyleSheet.create({
         flex: 1,
         backgroundColor: colors.background,
     },
+
     content: {
-        padding: 18,
-        paddingBottom: 28
+        paddingHorizontal: 18,
+        paddingTop: 12,
+        paddingBottom: 30,
     },
+
+    emptyContent: {
+        flexGrow: 1,
+    },
+
+    header: {
+        flexDirection: "row",
+        justifyContent: "space-between",
+        alignItems: "center",
+        marginBottom: 20,
+    },
+
     title: {
         color: colors.text,
         fontSize: 28,
         fontWeight: "900",
-        marginBottom: 16,
     },
-    card: {
+
+    subtitle: {
+        color: colors.muted,
+        fontSize: 13,
+        marginTop: 5,
+    },
+
+    headerIcon: {
+        width: 48,
+        height: 48,
+        borderRadius: 16,
+        backgroundColor: colors.surfaceSoft,
+        alignItems: "center",
+        justifyContent: "center",
+        position: "relative",
+    },
+
+    headerBadge: {
+        position: "absolute",
+        right: -4,
+        top: -4,
+        minWidth: 19,
+        height: 19,
+        borderRadius: 10,
+        backgroundColor: colors.primary,
+        borderWidth: 2,
+        borderColor: colors.background,
+        alignItems: "center",
+        justifyContent: "center",
+        paddingHorizontal: 3,
+    },
+
+    headerBadgeText: {
+        color: colors.white,
+        fontSize: 8,
+        fontWeight: "900",
+    },
+
+    summaryCard: {
+        flexDirection: "row",
+        alignItems: "center",
+        backgroundColor: colors.surface,
+        borderWidth: 1,
+        borderColor: colors.border,
+        borderRadius: 20,
+        padding: 16,
+        marginBottom: 15,
+    },
+
+    summaryIcon: {
+        width: 44,
+        height: 44,
+        borderRadius: 14,
+        backgroundColor: colors.surfaceSoft,
+        alignItems: "center",
+        justifyContent: "center",
+        marginRight: 12,
+    },
+
+    summaryInfo: {
+        flex: 1,
+        gap: 4,
+    },
+
+    summaryValue: {
+        color: colors.text,
+        fontSize: 18,
+        fontWeight: "900",
+    },
+
+    summaryLabel: {
+        color: colors.muted,
+        fontSize: 10,
+        fontWeight: "700",
+    },
+
+    summaryDivider: {
+        width: 1,
+        height: 37,
+        backgroundColor: colors.border,
+        marginHorizontal: 12,
+    },
+
+    pushCard: {
+        backgroundColor: colors.surface,
+        borderWidth: 1,
+        borderColor: colors.border,
+        borderRadius: 19,
+        padding: 15,
+        marginBottom: 25,
+        gap: 13,
+    },
+
+    pushInfo: {
+        gap: 5,
+    },
+
+    pushTitle: {
+        color: colors.text,
+        fontSize: 15,
+        fontWeight: "900",
+    },
+
+    pushDescription: {
+        color: colors.muted,
+        fontSize: 12,
+        lineHeight: 18,
+    },
+
+    pushButton: {
+        height: 43,
+        borderRadius: 13,
+        backgroundColor: colors.primary,
+        flexDirection: "row",
+        alignItems: "center",
+        justifyContent: "center",
+        gap: 8,
+    },
+
+    pushButtonText: {
+        color: colors.white,
+        fontSize: 13,
+        fontWeight: "900",
+    },
+
+    disabledButton: {
+        opacity: 0.6,
+    },
+
+    sectionHeader: {
+        flexDirection: "row",
+        alignItems: "center",
+        justifyContent: "space-between",
+        marginBottom: 13,
+    },
+
+    sectionTitle: {
+        color: colors.text,
+        fontSize: 18,
+        fontWeight: "900",
+    },
+
+    sectionCount: {
+        color: colors.muted,
+        fontSize: 11,
+        fontWeight: "700",
+    },
+
+    notificationCard: {
+        flexDirection: "row",
+        alignItems: "flex-start",
+        gap: 12,
         backgroundColor: colors.surface,
         borderRadius: 18,
         borderWidth: 1,
         borderColor: colors.border,
-        padding: 16,
-        marginBottom: 12,
+        padding: 15,
+        marginBottom: 11,
     },
-    unreadCard: { 
-        borderColor: colors.primary 
+
+    unreadCard: {
+        borderColor: colors.primary,
+        backgroundColor: colors.surface,
     },
-    rowBetween: {
+
+    pressedCard: {
+        opacity: 0.85,
+    },
+
+    notificationIcon: {
+        width: 42,
+        height: 42,
+        borderRadius: 14,
+        backgroundColor: colors.background,
+        alignItems: "center",
+        justifyContent: "center",
+    },
+
+    unreadIcon: {
+        backgroundColor: colors.surfaceSoft,
+    },
+
+    notificationContent: {
+        flex: 1,
+        gap: 7,
+    },
+
+    notificationHeader: {
+        flexDirection: "row",
+        alignItems: "flex-start",
+        gap: 8,
+    },
+
+    notificationTitle: {
+        flex: 1,
+        color: colors.text,
+        fontSize: 14,
+        fontWeight: "900",
+        lineHeight: 19,
+    },
+
+    unreadDot: {
+        width: 8,
+        height: 8,
+        borderRadius: 4,
+        backgroundColor: colors.primary,
+        marginTop: 5,
+    },
+
+    notificationMessage: {
+        color: colors.muted,
+        fontSize: 12,
+        lineHeight: 19,
+    },
+
+    notificationFooter: {
+        flexDirection: "row",
+        justifyContent: "space-between",
+        alignItems: "center",
+        marginTop: 3,
+    },
+
+    dateRow: {
         flexDirection: "row",
         alignItems: "center",
-        justifyContent: "space-between",
-        gap: 12,
+        gap: 5,
     },
-    cardTitle: {
-        color: colors.text,
-        fontSize: 17,
-        fontWeight: "900",
-        flex: 1,
-    },
-    dot: {
-        width: 10,
-        height: 10,
-        borderRadius: 5,
-        backgroundColor: colors.primary,
-    },
-    message: {
-        color: colors.primary,
-        lineHeight: 21,
+
+    dateText: {
+        color: colors.muted,
+        fontSize: 10,
         fontWeight: "700",
-        marginTop: 8
     },
-    date: {
+
+    readLabel: {
+        color: colors.muted,
+        fontSize: 10,
+        fontWeight: "800",
+    },
+
+    unreadLabel: {
         color: colors.primary,
-        fontSize: 12,
-        fontWeight: "900",
-        marginTop: 10,
     },
+
     emptyState: {
-        minHeight: 420,
+        flex: 1,
+        minHeight: 300,
         alignItems: "center",
-        justifyContent: "center"
+        justifyContent: "center",
+        paddingHorizontal: 20,
     },
+
+    emptyIcon: {
+        width: 82,
+        height: 82,
+        borderRadius: 27,
+        backgroundColor: colors.surfaceSoft,
+        alignItems: "center",
+        justifyContent: "center",
+        marginBottom: 16,
+    },
+
     emptyTitle: {
         color: colors.text,
         fontSize: 20,
         fontWeight: "900",
-        marginTop: 12,
     },
-    emptyText: { 
-        color: colors.muted, 
-        marginTop: 6 
+
+    emptyText: {
+        color: colors.muted,
+        fontSize: 13,
+        textAlign: "center",
+        lineHeight: 20,
+        marginTop: 7,
     },
-    pushButton: {
-        height: 48,
-        borderRadius: 16,
-        backgroundColor: colors.primary,
-        alignItems: "center",
-        justifyContent: "center",
-        marginBottom: 14,
-    },
-    pushText: {
-        color: colors.white,
-        fontWeight: "900"
-    }
 });
