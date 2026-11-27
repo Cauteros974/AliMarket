@@ -209,6 +209,18 @@ export default function NotificationsScreen() {
                                 </Text>
                             </View>
                         </View>
+
+                        <View style={styles.pushCard}>
+                            <View style={styles.pushInfo}>
+                                <Text style={styles.pushTitle}>
+                                    Test notifications
+                                </Text>
+
+                                <Text style={styles.pushDescription}>
+                                    Send a sample push notification to your device.
+                                </Text>
+                            </View>
+                        </View>
                     </View>
                 }
                 ListEmptyComponent={
