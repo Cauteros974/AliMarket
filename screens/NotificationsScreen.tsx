@@ -92,14 +92,20 @@ export default function NotificationsScreen() {
                 </View>
 
                 <View style={styles.notificationContent}>
-                    <View>
+                    <View style={styles.notificationHeader}>
                         <Text
                             numberOfLines={2}
                             style={styles.notificationTitle}
                         >
                             {item.title}
                         </Text>
+
+                        {unread && <View style={styles.unreadDot} />}
                     </View>
+
+                    <Text style={styles.notificationMessage}>
+                        {item.message}
+                    </Text>
                 </View>
             </Pressable>
         )
