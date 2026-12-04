@@ -1,5 +1,5 @@
 import { Ionicons } from "@expo/vector-icons";
-import { FlatList, StyleSheet, Text, View } from "react-native";
+import { FlatList, Pressable, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import ProductCard from "../components/ProductCard";
 import { products } from "../data/products";
@@ -80,7 +80,20 @@ export default function FavoritesScreen({navigation}: Props) {
                                 Explore the catalog and tap the heart icon on products you like.
                                 They will appear here.
                             </Text>
-                         </View>
+
+                            <Pressable
+                                style={styles.exploreButton}
+                                onPress={() => navigation.navigate("MainTabs", {
+                                    screen: "Catalog",
+                                })}
+                            >
+                                <Ionicons
+                                    name="arrow-forward"
+                                    size={20}
+                                    color={colors.white}
+                                />
+                            </Pressable>
+                        </View>
                     }
                 >
 
