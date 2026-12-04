@@ -218,6 +218,12 @@ export default function OrderTrackingScreen({ route, navigation }: Props) {
                                 ]}
                             />
                         </View>
+
+                        <Text style={styles.progressHint}>
+                            {order.status === "Delivered"
+                                ? "Your order has been successfully delivered."
+                                : "Your order is moving through the delivery process."}
+                        </Text>
                     </View>
                 )}
 
