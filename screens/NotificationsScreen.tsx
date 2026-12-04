@@ -8,13 +8,20 @@ import { colors } from "../theme/colors";
 import { formatDate } from "../utils/format";
 
 export default function NotificationsScreen() {
-    const notifications = useShopStore((state) => state.notifications);
-    const markNotificationRead = useShopStore((state) => state.markNotificationRead);
+    const notifications = useShopStore(
+        (state) => state.notifications
+    );
+
+    const markNotificationRead = useShopStore(
+        (state) => state.markNotificationRead
+    );
+
     const [sendingPush, setSendingPush] = useState(false);
 
     const unreadCount = notifications.filter(
         (item) => !item.read
     ).length;
+
 
     async function sendDemoPush() {
         if (sendingPush) return;
