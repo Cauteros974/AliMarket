@@ -376,27 +376,27 @@ export default function OrderDetailsScreen({ navigation, route }: Props) {
 
 const styles = StyleSheet.create({
     safeArea: {
-        flex: 1, 
-        backgroundColor: colors.background 
+        flex: 1,
+        backgroundColor: colors.background,
     },
 
-    content: { 
+    content: {
         paddingHorizontal: 18,
         paddingTop: 12,
         paddingBottom: 35,
     },
 
     header: {
-        flexDirection: "column",
+        flexDirection: "row",
         alignItems: "center",
         justifyContent: "space-between",
         marginBottom: 20,
     },
 
-    title: { 
-        color: colors.text, 
-        fontSize: 28, 
-        fontWeight: "900", 
+    title: {
+        color: colors.text,
+        fontSize: 28,
+        fontWeight: "900",
     },
 
     subtitle: {
@@ -480,7 +480,7 @@ const styles = StyleSheet.create({
 
     statusText: {
         fontSize: 13,
-        fontWeight: "900"
+        fontWeight: "900",
     },
 
     statusDescription: {
@@ -521,7 +521,7 @@ const styles = StyleSheet.create({
     trackDescription: {
         color: colors.white,
         opacity: 0.8,
-        fontSize: 11
+        fontSize: 11,
     },
 
     sectionHeader: {
