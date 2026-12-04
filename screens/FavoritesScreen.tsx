@@ -117,39 +117,141 @@ export default function FavoritesScreen({navigation}: Props) {
 }
 
 const styles = StyleSheet.create({
-    safeArea: {
-        flex: 1,
-        backgroundColor: colors.background
-    },
-    content: {
-        flex: 1,
-        paddingHorizontal: 18,
-        paddingTop: 8,
-    },
-    title: {
-        color: colors.text,
-        fontSize: 28,
-        fontWeight: "900",
-        marginBottom: 16,
-    },
-    grid: {
-        paddingBottom: 28,
-    },
-
-    emptyState: { 
-        minHeight: 360, 
-        alignItems: "center", 
-        justifyContent: "center",
-    },
-
-    emptyTitle: { 
-        color: colors.text, 
-        fontSize: 20, 
-        fontWeight: "900", 
-        marginTop: 12,
-    },
-    emptyText: { 
-        color: colors.muted, 
-        marginTop: 6,
-    },
-})
+  safeArea: {
+    flex: 1,
+    backgroundColor: colors.background,
+  },
+  content: {
+    flex: 1,
+    paddingHorizontal: 18,
+    paddingTop: 12,
+  },
+  header: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    marginBottom: 20,
+  },
+  eyebrow: {
+    color: colors.primary,
+    fontSize: 10,
+    fontWeight: "900",
+    letterSpacing: 1.4,
+    marginBottom: 5,
+  },
+  title: {
+    color: colors.text,
+    fontSize: 28,
+    fontWeight: "900",
+  },
+  subtitle: {
+    color: colors.muted,
+    fontSize: 12,
+    marginTop: 5,
+  },
+  countContainer: {
+    minWidth: 52,
+    height: 42,
+    paddingHorizontal: 12,
+    borderRadius: 15,
+    backgroundColor: colors.surface,
+    borderWidth: 1,
+    borderColor: colors.border,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 7,
+  },
+  countText: {
+    color: colors.text,
+    fontSize: 14,
+    fontWeight: "900",
+  },
+  infoCard: {
+    flexDirection: "row",
+    alignItems: "center",
+    padding: 14,
+    backgroundColor: colors.surface,
+    borderWidth: 1,
+    borderColor: colors.border,
+    borderRadius: 18,
+    marginBottom: 18,
+    gap: 12,
+  },
+  infoIcon: {
+    width: 42,
+    height: 42,
+    borderRadius: 14,
+    backgroundColor: colors.surfaceSoft,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  infoContent: {
+    flex: 1,
+  },
+  infoTitle: {
+    color: colors.text,
+    fontSize: 13,
+    fontWeight: "800",
+  },
+  infoText: {
+    color: colors.muted,
+    fontSize: 11,
+    lineHeight: 16,
+    marginTop: 4,
+  },
+  listContent: {
+    paddingBottom: 28,
+  },
+  emptyListContent: {
+    flexGrow: 1,
+  },
+  grid: {
+    gap: 12,
+    marginBottom: 12,
+  },
+  emptyState: {
+    flex: 1,
+    minHeight: 400,
+    alignItems: "center",
+    justifyContent: "center",
+    paddingHorizontal: 22,
+  },
+  emptyIcon: {
+    width: 82,
+    height: 82,
+    borderRadius: 28,
+    backgroundColor: colors.surfaceSoft,
+    alignItems: "center",
+    justifyContent: "center",
+    marginBottom: 18,
+  },
+  emptyTitle: {
+    color: colors.text,
+    fontSize: 21,
+    fontWeight: "900",
+  },
+  emptyText: {
+    color: colors.muted,
+    fontSize: 13,
+    lineHeight: 20,
+    textAlign: "center",
+    marginTop: 9,
+  },
+  exploreButton: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 9,
+    backgroundColor: colors.primary,
+    paddingHorizontal: 20,
+    paddingVertical: 13,
+    borderRadius: 15,
+    marginTop: 22,
+  },
+  exploreButtonText: {
+    color: colors.white,
+    fontSize: 13,
+    fontWeight: "800",
+  },
+});
