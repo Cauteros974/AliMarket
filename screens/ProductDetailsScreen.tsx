@@ -68,7 +68,7 @@ export default function ProductDetailsScreen({
   const isFavorite = favoriteIds.includes(product.id);
 
   function handleAddToCart() {
-    addToCart(productId);
+    addToCart(product.id);
     showToast("Added to cart", "success");
   }
 
