@@ -20,30 +20,15 @@ export default function FavoritesScreen({navigation}: Props) {
     return(
         <SafeAreaView style={styles.safeArea}>
             <View style={styles.content}>
-                <Text style={styles.title}>Saved products</Text>
-
-                <FlatList 
-                    data={favorites}
-                    keyExtractor={(item) => item.id}
-                    numColumns={2}
-                    showsVerticalScrollIndicator={false}
-                    columnWrapperStyle={styles.grid}
-                    ListEmptyComponent={
-                        <View style={styles.emptyState}>
-                            <Ionicons name="heart-outline" size={46} color={colors.primary}/>
-                            <Text style={styles.emptyTitle}>No saved products</Text>
-                            <Text style={styles.emptyText}>Tap the heart on a product to save it here.</Text>
-                        </View>
-                    }
-                    renderItem={({item}) => (
-                        <ProductCard
-                            product={item}
-                            isFavorite
-                            onPress={() => navigation.navigate("ProductDetails", { productId: item.id })}
-                            onToggleFavorite={() => toggleFavorite(item.id)}
-                        />
-                    )}
-                />
+                <View style={styles.header}>
+                    <View>
+                        <Text style={styles.eyebrow}>YOUR COLLECTION</Text>
+                        <Text style={styles.title}>Saved products</Text>
+                        <Text style={styles.subtitle}>
+                            Your favourite items in one place
+                        </Text>
+                    </View>
+                </View>
             </View>
         </SafeAreaView>
     )
