@@ -105,9 +105,8 @@ export default function FavoritesScreen({navigation}: Props) {
                                     productId: item.id,
                                 })
                             }
-                        >
-
-                        </ProductCard>
+                            onToggleFavorite={() => toggleFavorite(item.id)}
+                        />
                     )}
                 >
 
