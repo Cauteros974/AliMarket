@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { Ionicons } from "@expo/vector-icons";
-import type { RouteProp } from "@react-navigation/native";
-import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
+import type { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { Image, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import ProductShareSheet from "../components/ProductShareSheet";
@@ -11,10 +10,7 @@ import { useShopStore } from "../store/useShopStore";
 import { colors } from "../theme/colors";
 import { formatPrice } from "../utils/format";
 
-type Props = {
-  route: RouteProp<RootStackParamList, "ProductDetails">;
-  navigation: NativeStackNavigationProp<RootStackParamList, "ProductDetails">;
-};
+type Props = NativeStackScreenProps<RootStackParamList, "ProductDetails">;
 
 export default function ProductDetailsScreen({
   route,
@@ -27,7 +23,9 @@ export default function ProductDetailsScreen({
   const addToCart = useShopStore((state) => state.addToCart);
   const favoriteIds = useShopStore((state) => state.favoriteIds);
   const toggleFavorite = useShopStore((state) => state.toggleFavorite);
-  const addRecentlyViewed = useShopStore((state) => state.addRecentlyViewed);
+  const addRecentlyViewed = useShopStore(
+    (state) => state.addRecentlyViewed
+  );
   const showToast = useShopStore((state) => state.showToast);
   const [shareVisible, setShareVisible] = useState(false);
 
@@ -67,8 +65,7 @@ export default function ProductDetailsScreen({
     );
   }
 
-  const productId = product.id;
-  const isFavorite = favoriteIds.includes(productId);
+  const isFavorite = favoriteIds.includes(product.id);
 
   function handleAddToCart() {
     addToCart(productId);
