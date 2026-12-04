@@ -1,7 +1,7 @@
 import { Ionicons } from "@expo/vector-icons";
 import type { RouteProp } from "@react-navigation/native";
 import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
-import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import type { RootStackParamList } from "../navigation/types";
 import { useShopStore } from "../store/useShopStore";
@@ -9,17 +9,19 @@ import type { OrderStatus } from "../types/shop";
 import { colors } from "../theme/colors";
 import { formatDate } from "../utils/format";
 
-type Props = {
-  route: RouteProp<RootStackParamList, "OrderTracking">;
-  navigation: NativeStackNavigationProp<RootStackParamList, "OrderTracking">;
+type Props = { route: RouteProp<RootStackParamList, "OrderTracking">;
+    navigation: NativeStackNavigationProp<
+        RootStackParamList,
+        "OrderTracking"
+    >;
 };
 
 const steps: {
     status: OrderStatus;
     title: string;
-    description: string,
+    description: string;
     icon: keyof typeof Ionicons.glyphMap;
-} [] = [
+}[] = [
     {
         status: "Processing",
         title: "Order placed",
@@ -50,11 +52,13 @@ const steps: {
         description: "Your package has reached its destination.",
         icon: "checkmark-done-outline",
     },
-]
+];
 
 export default function OrderTrackingScreen({ route, navigation }: Props) {
-    const order = useShopStore((state) => 
-        state.orders.find((item) => item.id === route.params.orderId)
+    const order = useShopStore((state) =>
+        state.orders.find(
+            (item) => item.id === route.params.orderId
+        )
     );
 
     if (!order) {
@@ -62,13 +66,12 @@ export default function OrderTrackingScreen({ route, navigation }: Props) {
             <SafeAreaView style={styles.safeArea}>
                 <View style={styles.emptyState}>
                     <View style={styles.emptyIcon}>
-                        <Ionicons 
+                        <Ionicons
                             name="search-outline"
                             size={42}
                             color={colors.primary}
                         />
                     </View>
-                    <Text style={styles.emptyTitle}>Order not found</Text>
 
                     <Text style={styles.emptyText}>
                         We couldn't find the order you're looking for.
@@ -86,7 +89,6 @@ export default function OrderTrackingScreen({ route, navigation }: Props) {
             </SafeAreaView>
         );
     }
-    
     const isCancelled =
         String(order.status).toLowerCase().includes("cancel");
 
@@ -108,9 +110,9 @@ export default function OrderTrackingScreen({ route, navigation }: Props) {
             ? "#16A36A"
             : colors.primary;
 
-    return(
+    return (
         <SafeAreaView style={styles.safeArea}>
-            <ScrollView 
+            <ScrollView
                 contentContainerStyle={styles.content}
                 showsVerticalScrollIndicator={false}
             >
@@ -134,12 +136,11 @@ export default function OrderTrackingScreen({ route, navigation }: Props) {
                         />
                     </View>
                 </View>
-                
                 {/* Order card */}
                 <View style={styles.orderCard}>
                     <View style={styles.orderTop}>
                         <View style={styles.orderIcon}>
-                            <Ionicons 
+                            <Ionicons
                                 name="cube-outline"
                                 size={23}
                                 color={colors.primary}
@@ -165,7 +166,7 @@ export default function OrderTrackingScreen({ route, navigation }: Props) {
                                         : order.status === "Delivered"
                                             ? "#E5F7EE"
                                             : colors.surfaceSoft,
-                                }
+                                },
                             ]}
                         >
                             <Text
@@ -217,13 +218,6 @@ export default function OrderTrackingScreen({ route, navigation }: Props) {
                                 ]}
                             />
                         </View>
-
-                        <Text style={styles.progressHint}>
-                            ? "Your order has been successfully delivered."
-                            : isUnknownStatus
-                                ? "Waiting for a tracking update."
-                                : "Your order is moving through the delivery process."
-                        </Text>
                     </View>
                 )}
 
@@ -231,7 +225,7 @@ export default function OrderTrackingScreen({ route, navigation }: Props) {
                 {isCancelled && (
                     <View style={styles.cancelledCard}>
                         <View style={styles.cancelledIcon}>
-                            <Ionicons 
+                            <Ionicons
                                 name="close-circle-outline"
                                 size={30}
                                 color="#E05252"
@@ -250,7 +244,8 @@ export default function OrderTrackingScreen({ route, navigation }: Props) {
                     </View>
                 )}
 
-                {isCancelled && (
+                {/* Timeline */}
+                {!isCancelled && (
                     <View style={styles.timelineCard}>
                         <Text style={styles.sectionTitle}>
                             Tracking history
@@ -259,12 +254,12 @@ export default function OrderTrackingScreen({ route, navigation }: Props) {
                         {steps.map((step, index) => {
                             const completed =
                                 activeIndex >= 0 && index <= activeIndex;
-                            
+
                             const current = index === activeIndex;
 
                             const upcoming = !completed;
 
-                            return(
+                            return (
                                 <View
                                     key={step.status}
                                     style={styles.timelineRow}
@@ -349,7 +344,7 @@ export default function OrderTrackingScreen({ route, navigation }: Props) {
                         })}
                     </View>
                 )}
-                
+
                 {/* Delivery address */}
                 <View style={styles.addressCard}>
                     <View style={styles.addressIcon}>
@@ -379,6 +374,7 @@ export default function OrderTrackingScreen({ route, navigation }: Props) {
                     </View>
                 </View>
 
+                {/* Demo information */}
                 <View style={styles.demoNotice}>
                     <Ionicons
                         name="information-circle-outline"
@@ -393,7 +389,7 @@ export default function OrderTrackingScreen({ route, navigation }: Props) {
                 </View>
 
                 <Pressable
-                    onPress={() => 
+                    onPress={() =>
                         navigation.navigate("OrderDetails", {
                             orderId: order.id,
                         })
@@ -422,7 +418,6 @@ const styles = StyleSheet.create({
     },
 
     content: {
-        padding: 18,
         paddingTop: 12,
         paddingBottom: 35,
     },
@@ -437,7 +432,7 @@ const styles = StyleSheet.create({
     title: {
         color: colors.text,
         fontSize: 28,
-        fontWeight: "900"
+        fontWeight: "900",
     },
 
     subtitle: {
@@ -478,7 +473,7 @@ const styles = StyleSheet.create({
         alignItems: "center",
         justifyContent: "center",
     },
-    
+
     orderInfo: {
         flex: 1,
         gap: 4,
@@ -702,7 +697,7 @@ const styles = StyleSheet.create({
         width: 45,
         height: 45,
         borderRadius: 14,
-        backgroundColor: "#020101",
+        backgroundColor: "#FCEAEA",
         alignItems: "center",
         justifyContent: "center",
     },
@@ -853,4 +848,4 @@ const styles = StyleSheet.create({
         fontSize: 13,
         fontWeight: "900",
     },
-})
+});
