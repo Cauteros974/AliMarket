@@ -87,9 +87,10 @@ export default function FavoritesScreen({navigation}: Props) {
                                     screen: "Catalog",
                                 })}
                             >
+                                <Text style={styles.exploreButtonText}>Explore products</Text>
                                 <Ionicons
                                     name="arrow-forward"
-                                    size={20}
+                                    size={17}
                                     color={colors.white}
                                 />
                             </Pressable>
