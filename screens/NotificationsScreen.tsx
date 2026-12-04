@@ -225,6 +225,10 @@ export default function NotificationsScreen() {
                             <Pressable
                                 onPress={sendDemoPush}
                                 disabled={sendingPush}
+                                style={[
+                                    styles.pushButton,
+                                    sendingPush && styles.disabledButton,
+                                ]}
                             >
                                 {sendingPush ? (
                                     <ActivityIndicator
