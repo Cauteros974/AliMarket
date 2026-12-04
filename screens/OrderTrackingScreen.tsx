@@ -73,6 +73,10 @@ export default function OrderTrackingScreen({ route, navigation }: Props) {
                         />
                     </View>
 
+                    <Text style={styles.emptyTitle}>
+                        Order not found
+                    </Text>
+
                     <Text style={styles.emptyText}>
                         We couldn't find the order you're looking for.
                     </Text>
@@ -89,6 +93,7 @@ export default function OrderTrackingScreen({ route, navigation }: Props) {
             </SafeAreaView>
         );
     }
+
     const isCancelled =
         String(order.status).toLowerCase().includes("cancel");
 
@@ -136,6 +141,7 @@ export default function OrderTrackingScreen({ route, navigation }: Props) {
                         />
                     </View>
                 </View>
+
                 {/* Order card */}
                 <View style={styles.orderCard}>
                     <View style={styles.orderTop}>
