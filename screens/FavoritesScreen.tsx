@@ -44,6 +44,13 @@ export default function FavoritesScreen({navigation}: Props) {
                                 color={colors.primary}
                             />
                         </View>
+
+                        <View style={styles.infoContent}>
+                            <Text style={styles.infoTitle}>Your personal wishlist</Text>
+                            <Text style={styles.infoText}>
+                                Keep interesting products here and come back to them anytime.
+                            </Text>
+                        </View>
                     </View>
                 )}
             </View>
