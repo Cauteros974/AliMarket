@@ -64,6 +64,17 @@ export default function FavoritesScreen({navigation}: Props) {
                         styles.listContent,
                         favorites.length === 0 && styles.emptyListContent,
                     ]}
+                    ListEmptyComponent={
+                         <View style={styles.emptyState}>
+                            <View style={styles.emptyIcon}>
+                                <Ionicons
+                                    name="heart-outline"
+                                    size={30}
+                                    color={colors.primary}
+                                />
+                            </View>
+                         </View>
+                    }
                 >
 
                 </FlatList>
