@@ -1,8 +1,18 @@
+
 import { Ionicons } from "@expo/vector-icons";
 import * as Notifications from "expo-notifications";
 import { useState } from "react";
-import { ActivityIndicator, Alert, FlatList, Pressable, StyleSheet, Text, View } from "react-native";
+import {
+    ActivityIndicator,
+    Alert,
+    FlatList,
+    Pressable,
+    StyleSheet,
+    Text,
+    View,
+} from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+
 import { useShopStore } from "../store/useShopStore";
 import { colors } from "../theme/colors";
 import { formatDate } from "../utils/format";
@@ -21,7 +31,6 @@ export default function NotificationsScreen() {
     const unreadCount = notifications.filter(
         (item) => !item.read
     ).length;
-
 
     async function sendDemoPush() {
         if (sendingPush) return;
@@ -65,13 +74,13 @@ export default function NotificationsScreen() {
         }
     }
 
-    function renderNotification ({
-        item, 
-    } : {
+    function renderNotification({
+        item,
+    }: {
         item: (typeof notifications)[number];
     }) {
         const unread = !item.read;
-        
+
         return (
             <Pressable
                 onPress={() => {
@@ -91,7 +100,7 @@ export default function NotificationsScreen() {
                         unread && styles.unreadIcon,
                     ]}
                 >
-                    <Ionicons 
+                    <Ionicons
                         name="notifications-outline"
                         size={21}
                         color={unread ? colors.primary : colors.muted}
@@ -116,7 +125,7 @@ export default function NotificationsScreen() {
 
                     <View style={styles.notificationFooter}>
                         <View style={styles.dateRow}>
-                            <Ionicons 
+                            <Ionicons
                                 name="time-outline"
                                 size={13}
                                 color={colors.muted}
@@ -138,12 +147,12 @@ export default function NotificationsScreen() {
                     </View>
                 </View>
             </Pressable>
-        )
+        );
     }
 
-    return(
+    return (
         <SafeAreaView style={styles.safeArea}>
-            <FlatList 
+            <FlatList
                 data={notifications}
                 keyExtractor={(item) => item.id}
                 renderItem={renderNotification}
@@ -185,6 +194,7 @@ export default function NotificationsScreen() {
                             </View>
                         </View>
 
+                        {/* Unread summary */}
                         <View style={styles.summaryCard}>
                             <View style={styles.summaryIcon}>
                                 <Ionicons
@@ -272,7 +282,7 @@ export default function NotificationsScreen() {
                 ListEmptyComponent={
                     <View style={styles.emptyState}>
                         <View style={styles.emptyIcon}>
-                            <Ionicons 
+                            <Ionicons
                                 name="notifications-off-outline"
                                 size={43}
                                 color={colors.primary}
@@ -286,7 +296,7 @@ export default function NotificationsScreen() {
                         <Text style={styles.emptyText}>
                             Sales, promotions and order updates will appear here.
                         </Text>
-                    </View>   
+                    </View>
                 }
             />
         </SafeAreaView>
