@@ -222,7 +222,10 @@ export default function NotificationsScreen() {
                                 </Text>
                             </View>
 
-                            <Pressable>
+                            <Pressable
+                                onPress={sendDemoPush}
+                                disabled={sendingPush}
+                            >
                                 {sendingPush ? (
                                     <ActivityIndicator
                                         color={colors.white}
