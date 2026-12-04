@@ -57,9 +57,13 @@ export default function FavoritesScreen({navigation}: Props) {
                 <FlatList
                     data={favorites}
                     keyExtractor={(item) => item.id}
-                    numColumns={1}
+                    numColumns={2}
                     showsVerticalScrollIndicator={false}
                     columnWrapperStyle={styles.grid}
+                    contentContainerStyle={[
+                        styles.listContent,
+                        favorites.length === 0 && styles.emptyListContent,
+                    ]}
                 >
 
                 </FlatList>
