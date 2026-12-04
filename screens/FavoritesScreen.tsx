@@ -28,7 +28,24 @@ export default function FavoritesScreen({navigation}: Props) {
                             Your favourite items in one place
                         </Text>
                     </View>
+
+                    <View style={styles.countContainer}>
+                        <Ionicons name="heart" size={17} color={colors.primary} />
+                        <Text style={styles.countText}>{favorites.length}</Text>
+                    </View>
                 </View>
+
+                {favorites.length > 0 && (
+                    <View style={styles.infoCard}>
+                        <View style={styles.infoIcon}>
+                            <Ionicons
+                                name="bookmark-outline"
+                                size={19}
+                                color={colors.primary}
+                            />
+                        </View>
+                    </View>
+                )}
             </View>
         </SafeAreaView>
     )
