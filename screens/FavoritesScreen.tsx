@@ -96,6 +96,19 @@ export default function FavoritesScreen({navigation}: Props) {
                             </Pressable>
                         </View>
                     }
+                    renderItem={({item}) => (
+                        <ProductCard
+                            product={item}
+                            isFavorite
+                            onPress={() => 
+                                navigation.navigate("ProductDetails", {
+                                    productId: item.id,
+                                })
+                            }
+                        >
+
+                        </ProductCard>
+                    )}
                 >
 
                 </FlatList>
