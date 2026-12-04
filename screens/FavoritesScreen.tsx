@@ -69,10 +69,17 @@ export default function FavoritesScreen({navigation}: Props) {
                             <View style={styles.emptyIcon}>
                                 <Ionicons
                                     name="heart-outline"
-                                    size={30}
+                                    size={38}
                                     color={colors.primary}
                                 />
                             </View>
+
+                            <Text style={styles.emptyTitle}>Nothing saved yet</Text>
+
+                             <Text style={styles.emptyText}>
+                                Explore the catalog and tap the heart icon on products you like.
+                                They will appear here.
+                            </Text>
                          </View>
                     }
                 >
