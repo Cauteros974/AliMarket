@@ -53,6 +53,14 @@ export default function FavoritesScreen({navigation}: Props) {
                         </View>
                     </View>
                 )}
+
+                <FlatList
+                    data={favorites}
+                    keyExtractor={(item) => item.id}
+                    numColumns={1}
+                >
+
+                </FlatList>
             </View>
         </SafeAreaView>
     )
