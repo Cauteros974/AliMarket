@@ -27,6 +27,7 @@ export default function ProductCard({
     const cardTranslateY = useRef(new Animated.Value(14)).current;
 
     const addingTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
+    const addedTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
 
     useEffect(() => {
       const animation = Animated.parallel([
@@ -50,6 +51,10 @@ export default function ProductCard({
 
         if(addingTimeout.current) {
           clearTimeout(addingTimeout.current);
+        }
+
+        if (addedTimeout.current) {
+          clearTimeout(addedTimeout.current);
         }
       }
     }, [cardOpacity, cardTranslateY]);
