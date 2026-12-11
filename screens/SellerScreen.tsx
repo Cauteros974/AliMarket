@@ -63,6 +63,18 @@ export default function SellerScreen({navigation, route}: Props) {
                                 color={colors.primary}
                             />
                         </View>
+
+                        <View style={styles.sellerCard}>
+                            <View style={styles.sellerTop}>
+                                {seller.logo ? (
+                                    <Image 
+                                        style={styles.avatar}
+                                    />
+                                ) : (
+
+                                )}
+                            </View>
+                        </View>
                     </View>
                 }
 
