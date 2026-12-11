@@ -162,12 +162,18 @@ export default function SellerScreen({navigation, route}: Props) {
                 }
 
                 ListEmptyComponent={
-                    <View>
+                    <View style={styles.emptyProducts}>
                         <Ionicons 
                             name="cube-outline"
-                            size={30}
+                            size={36}
                             color={colors.muted}
                         />
+                        <Text style={styles.emptyProductsTitle}>
+                            No products available
+                        </Text>
+                        <Text style={styles.emptyProductsText}>
+                            This store has not added any products yet.
+                        </Text>
                     </View>
                 }
 
