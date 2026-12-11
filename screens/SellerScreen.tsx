@@ -176,7 +176,6 @@ export default function SellerScreen({navigation, route}: Props) {
                         </Text>
                     </View>
                 }
-
                 renderItem={({ item }) => (
                     <ProductCard
                         product={item}
@@ -191,86 +190,225 @@ export default function SellerScreen({navigation, route}: Props) {
 }
 
 const styles = StyleSheet.create({
-    safeArea: { 
-        flex: 1, 
-        backgroundColor: colors.background 
-    },
-    content: { 
-        padding: 18, 
-        paddingBottom: 28
-    },
-    sellerCard: {
-        backgroundColor: colors.surface,
-        borderRadius: 22,
-        borderWidth: 1,
-        borderColor: colors.border,
-        padding: 16,
-        marginBottom: 16,
-        flexDirection: "row",
-        gap: 14,
-    },
-    avatar: {
-        width: 76,
-        height: 76,
-        borderRadius: 16
-    },
-    sellerInfo: {
-        flex: 1,
-    },
-    name: {
-        color: colors.text,
-        fontSize: 22,
-        fontWeight: "900",
-    },
-    meta: {
-        color: colors.primary,
-        fontWeight: "900",
-        marginTop: 6,
-    },
-    description: {
-        color: colors.muted,
-        marginTop: 8,
-        lineHeight: 20,
-        fontWeight: "700",
-    },
-    followButton: {
-        alignSelf: "flex-start",
-        backgroundColor: colors.primary,
-        borderRadius: 999,
-        paddingHorizontal: 14,
-        paddingVertical: 9,
-        marginTop: 12,
-    },
-    followText: {
-        color: colors.white,
-        fontWeight: "900",
-    },
-    gridRow: {
-        gap: 12,
-        marginBottom: 12,
-    },
-    emptyState: {
-        flex: 1,
-        alignItems: "center",
-        justifyContent: "center",
-    },
-    emptyTitle: {
-        color: colors.text,
-        fontSize: 22,
-        fontWeight: "900",
-    },
-    avatarPlaceholder: {
-        width: 76,
-        height: 76,
-        borderRadius: 16,
-        backgroundColor: colors.primary,
-        alignItems: "center",
-        justifyContent: "center",
-    },
-
-    avatarPlaceholderText: {
-        color: colors.white,
-        fontSize: 28,
-        fontWeight: "900",
-    },
-})
+  safeArea: {
+    flex: 1,
+    backgroundColor: colors.background,
+  },
+  content: {
+    paddingHorizontal: 18,
+    paddingTop: 12,
+    paddingBottom: 30,
+  },
+  header: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    marginBottom: 18,
+  },
+  eyebrow: {
+    color: colors.primary,
+    fontSize: 10,
+    fontWeight: "900",
+    letterSpacing: 1.4,
+    marginBottom: 5,
+  },
+  pageTitle: {
+    color: colors.text,
+    fontSize: 27,
+    fontWeight: "900",
+  },
+  storeIcon: {
+    width: 44,
+    height: 44,
+    borderRadius: 15,
+    backgroundColor: colors.surface,
+    borderWidth: 1,
+    borderColor: colors.border,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  sellerCard: {
+    backgroundColor: colors.surface,
+    borderRadius: 23,
+    borderWidth: 1,
+    borderColor: colors.border,
+    padding: 16,
+    marginBottom: 26,
+  },
+  sellerTop: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 13,
+  },
+  avatar: {
+    width: 68,
+    height: 68,
+    borderRadius: 20,
+    backgroundColor: colors.surfaceSoft,
+  },
+  avatarPlaceholder: {
+    width: 68,
+    height: 68,
+    borderRadius: 20,
+    backgroundColor: colors.primary,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  avatarPlaceholderText: {
+    color: colors.white,
+    fontSize: 27,
+    fontWeight: "900",
+  },
+  sellerInfo: {
+    flex: 1,
+  },
+  verifiedRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 6,
+    flexWrap: "wrap",
+  },
+  name: {
+    color: colors.text,
+    fontSize: 18,
+    fontWeight: "900",
+    flexShrink: 1,
+  },
+  ratingRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 5,
+    marginTop: 8,
+  },
+  ratingText: {
+    color: colors.text,
+    fontSize: 12,
+    fontWeight: "800",
+  },
+  ratingDivider: {
+    color: colors.muted,
+  },
+  salesText: {
+    color: colors.muted,
+    fontSize: 11,
+    fontWeight: "600",
+  },
+  description: {
+    color: colors.muted,
+    fontSize: 12,
+    lineHeight: 19,
+    marginTop: 17,
+  },
+  divider: {
+    height: 1,
+    backgroundColor: colors.border,
+    marginVertical: 17,
+  },
+  statsRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-around",
+  },
+  statItem: {
+    flex: 1,
+    alignItems: "center",
+    gap: 5,
+  },
+  statValue: {
+    color: colors.text,
+    fontSize: 16,
+    fontWeight: "900",
+  },
+  statLabel: {
+    color: colors.muted,
+    fontSize: 10,
+    fontWeight: "700",
+  },
+  statDivider: {
+    width: 1,
+    height: 32,
+    backgroundColor: colors.border,
+  },
+  ratingStat: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 4,
+  },
+  productsHeader: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    marginBottom: 15,
+  },
+  sectionTitle: {
+    color: colors.text,
+    fontSize: 19,
+    fontWeight: "900",
+  },
+  sectionSubtitle: {
+    color: colors.muted,
+    fontSize: 11,
+    marginTop: 5,
+  },
+  productCount: {
+    minWidth: 36,
+    height: 36,
+    paddingHorizontal: 8,
+    borderRadius: 13,
+    backgroundColor: colors.surfaceSoft,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  productCountText: {
+    color: colors.primary,
+    fontSize: 12,
+    fontWeight: "900",
+  },
+  gridRow: {
+    gap: 12,
+    marginBottom: 12,
+  },
+  emptyState: {
+    flex: 1,
+    alignItems: "center",
+    justifyContent: "center",
+    padding: 25,
+  },
+  emptyIcon: {
+    width: 78,
+    height: 78,
+    borderRadius: 26,
+    backgroundColor: colors.surfaceSoft,
+    alignItems: "center",
+    justifyContent: "center",
+    marginBottom: 17,
+  },
+  emptyTitle: {
+    color: colors.text,
+    fontSize: 21,
+    fontWeight: "900",
+  },
+  emptyText: {
+    color: colors.muted,
+    textAlign: "center",
+    fontSize: 13,
+    marginTop: 8,
+    lineHeight: 19,
+  },
+  emptyProducts: {
+    alignItems: "center",
+    paddingVertical: 55,
+  },
+  emptyProductsTitle: {
+    color: colors.text,
+    fontSize: 16,
+    fontWeight: "800",
+    marginTop: 12,
+  },
+  emptyProductsText: {
+    color: colors.muted,
+    fontSize: 12,
+    marginTop: 6,
+    textAlign: "center",
+  },
+});
