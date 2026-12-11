@@ -1,5 +1,6 @@
 import { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { FlatList, Image, Pressable, StyleSheet, Text, View } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
 import { SafeAreaView } from "react-native-safe-area-context";
 import ProductCard from "../components/ProductCard";
 import { products, sellers } from "../data/products";
@@ -22,7 +23,14 @@ export default function SellerScreen({navigation, route}: Props) {
         return (
         <SafeAreaView style={styles.safeArea}>
             <View style={styles.emptyState}>
-            <Text style={styles.emptyTitle}>Seller not found</Text>
+                <View>
+                    <Ionicons 
+                        name="storefront-outline"
+                        size={20}
+                        color={colors.primary}
+                    />
+                </View>
+                <Text style={styles.emptyTitle}>Seller not found</Text>
             </View>
         </SafeAreaView>
         );
