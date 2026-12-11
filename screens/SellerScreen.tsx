@@ -88,6 +88,14 @@ export default function SellerScreen({navigation, route}: Props) {
                                             color={colors.primary}
                                         />
                                     </View>
+
+                                    <View style={styles.ratingRow}>
+                                        <Ionicons name="star" size={14} color="#F5A623" />
+                                        <Text>
+                                            {seller.rating}
+                                        </Text>
+                                        <Text style={styles.ratingDivider}>·</Text>
+                                    </View>
                                 </View>
                             </View>
                         </View>
