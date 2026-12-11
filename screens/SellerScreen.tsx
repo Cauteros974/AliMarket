@@ -26,7 +26,7 @@ export default function SellerScreen({navigation, route}: Props) {
                 <View>
                     <Ionicons 
                         name="storefront-outline"
-                        size={20}
+                        size={38}
                         color={colors.primary}
                     />
                 </View>
