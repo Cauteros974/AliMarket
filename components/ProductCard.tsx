@@ -91,6 +91,11 @@ export default function ProductCard({
         setAdding(true);
         setAdded(false);
 
+        if (addedTimeout.current) {
+          clearTimeout(addedTimeout.current);
+          addedTimeout.current = null;
+        }
+
         Animated.sequence([
           Animated.spring(cartScale, {
             toValue: 0.96,
@@ -247,6 +252,7 @@ export default function ProductCard({
             styles.cartButton,
             added && styles.cartButtonAdded,
             pressed && !adding && styles.cartButtonPressed,
+            adding && styles.cartButtonDisabled,
           ]}
           accessibilityRole="button"
           accessibilityLabel={`Add ${product.title} to cart`}
