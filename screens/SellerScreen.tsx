@@ -139,7 +139,14 @@ export default function SellerScreen({navigation, route}: Props) {
                                             {seller.rating}
                                         </Text>
                                     </View>
+                                    <Text style={styles.statLabel}>Rating</Text>
                                 </View>
+                            </View>
+                        </View>
+
+                        <View>
+                            <View>
+                                <Text style={styles.sectionTitle}>Store products</Text>
                             </View>
                         </View>
                     </View>
