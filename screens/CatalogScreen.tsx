@@ -59,14 +59,16 @@ export default function CatalogScreen({
   const rawMaxPrice = filters.maxPrice.trim();
   const filteredProducts = useMemo(() => {
     const parsedMinPrice = rawMinPrice === "" ? 0 : Number(rawMinPrice);
-    const parsedMaxPrice =
-      rawMaxPrice === "" ? Infinity : Number(rawMaxPrice);
-    const minPrice = 
+    const parsedMaxPrice = rawMaxPrice === "" ? Infinity : Number(rawMaxPrice);
+    const minPrice =
       Number.isFinite(parsedMinPrice) && parsedMinPrice >= 0
         ? parsedMinPrice
         : 0;
     const maxPrice =
-      Number(filters.maxPrice) || Number.MAX_SAFE_INTEGER;
+      parsedMaxPrice === Infinity ||
+      (Number.isFinite(parsedMaxPrice) && parsedMaxPrice >= 0)
+        ? parsedMaxPrice
+        : Infinity;
     const query = searchQuery.trim().toLowerCase();
 
     return [...products]
