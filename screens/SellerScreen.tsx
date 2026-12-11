@@ -91,10 +91,13 @@ export default function SellerScreen({navigation, route}: Props) {
 
                                     <View style={styles.ratingRow}>
                                         <Ionicons name="star" size={14} color="#F5A623" />
-                                        <Text>
+                                        <Text style={styles.ratingText}>
                                             {seller.rating}
                                         </Text>
                                         <Text style={styles.ratingDivider}>·</Text>
+                                        <Text style={styles.salesText}>
+                                            {seller.sales.toLocaleString("en-US")} sales
+                                        </Text>
                                     </View>
                                 </View>
                             </View>
