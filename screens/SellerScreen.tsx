@@ -78,6 +78,17 @@ export default function SellerScreen({navigation, route}: Props) {
                                         </Text>
                                     </View>
                                 )}
+
+                                <View style={styles.sellerInfo}>
+                                    <View style={styles.verifiedRow}>
+                                        <Text style={styles.name}>{seller.name}</Text>
+                                        <Ionicons
+                                            name="checkmark-circle"
+                                            size={17}
+                                            color={colors.primary}
+                                        />
+                                    </View>
+                                </View>
                             </View>
                         </View>
                     </View>
