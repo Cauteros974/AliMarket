@@ -68,10 +68,15 @@ export default function SellerScreen({navigation, route}: Props) {
                             <View style={styles.sellerTop}>
                                 {seller.logo ? (
                                     <Image 
+                                        source={{ uri: seller.logo }}
                                         style={styles.avatar}
                                     />
                                 ) : (
-
+                                    <View style={styles.avatarPlaceholder}>
+                                        <Text style={styles.avatarPlaceholderText}>
+                                            {seller.name.charAt(0).toUpperCase()}
+                                        </Text>
+                                    </View>
                                 )}
                             </View>
                         </View>
