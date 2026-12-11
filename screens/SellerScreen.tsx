@@ -125,6 +125,21 @@ export default function SellerScreen({navigation, route}: Props) {
                                     </Text>
                                     <Text style={styles.statLabel}>Sales</Text>
                                 </View>
+
+                                <View style={styles.statDivider} />
+
+                                <View style={styles.statItem}>
+                                    <View style={styles.ratingStat}>
+                                        <Ionicons
+                                            name="star"
+                                            size={13}
+                                            color="#F5A623"
+                                        />
+                                        <Text style={styles.statValue}>
+                                            {seller.rating}
+                                        </Text>
+                                    </View>
+                                </View>
                             </View>
                         </View>
                     </View>
