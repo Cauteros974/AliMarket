@@ -144,9 +144,12 @@ export default function SellerScreen({navigation, route}: Props) {
                             </View>
                         </View>
 
-                        <View>
+                        <View style={styles.productsHeader}>
                             <View>
                                 <Text style={styles.sectionTitle}>Store products</Text>
+                                <Text style={styles.sectionSubtitle}>
+                                    Explore everything from this store
+                                </Text>
                             </View>
                         </View>
                     </View>
