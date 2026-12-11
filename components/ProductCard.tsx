@@ -262,7 +262,9 @@ export default function ProductCard({
             name={
               added
                 ? "checkmark-circle-outline"
-                : "bag-add-outline"
+                : adding
+                  ? "time-outline"
+                  : "bag-add-outline"
             }
             size={17}
             color={colors.white}
