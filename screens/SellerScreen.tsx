@@ -55,6 +55,14 @@ export default function SellerScreen({navigation, route}: Props) {
                                 <Text style={styles.pageTitle}>Store profile</Text>
                             </View>
                         </View>
+
+                        <View style={styles.storeIcon}>
+                            <Ionicons
+                                name="storefront-outline"
+                                size={21}
+                                color={colors.primary}
+                            />
+                        </View>
                     </View>
                 }
 
