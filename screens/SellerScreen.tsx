@@ -23,7 +23,7 @@ export default function SellerScreen({navigation, route}: Props) {
         return (
         <SafeAreaView style={styles.safeArea}>
             <View style={styles.emptyState}>
-                <View>
+                <View style={styles.emptyIcon}>
                     <Ionicons 
                         name="storefront-outline"
                         size={38}
@@ -31,6 +31,9 @@ export default function SellerScreen({navigation, route}: Props) {
                     />
                 </View>
                 <Text style={styles.emptyTitle}>Seller not found</Text>
+                <Text style={styles.emptyText}>
+                    This store may no longer be available.
+                </Text>
             </View>
         </SafeAreaView>
         );
@@ -45,30 +48,12 @@ export default function SellerScreen({navigation, route}: Props) {
                 columnWrapperStyle={styles.gridRow}
                 contentContainerStyle={styles.content}
                 ListHeaderComponent={
-                    <View style={styles.sellerCard}>
-                        {seller.logo ? (
-                            <Image
-                                source={{ uri: seller.logo }}
-                                style={styles.avatar}
-                            />
-                        ) : (
-                            <View style={styles.avatarPlaceholder}>
-                                <Text style={styles.avatarPlaceholderText}>
-                                    {seller.name.charAt(0)}
-                                </Text>
+                    <View>
+                        <View style={styles.header}>
+                            <View>
+                                <Text style={styles.eyebrow}>MARKETPLACE</Text>
+                                <Text style={styles.pageTitle}>Store profile</Text>
                             </View>
-                        )}
-
-                        <View style={styles.sellerInfo}>
-                            <Text style={styles.name}>{seller.name}</Text>
-                            <Text style={styles.meta}>
-                                ★ {seller.rating} · {seller.sales.toLocaleString("en-US")} sales
-                            </Text>
-                            <Text style={styles.description}>{seller.description}</Text>
-
-                            <Pressable style={styles.followButton}>
-                                <Text style={styles.followText}>Follow store</Text>
-                            </Pressable>
                         </View>
                     </View>
                 }
