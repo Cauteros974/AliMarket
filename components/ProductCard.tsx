@@ -255,6 +255,7 @@ export default function ProductCard({
             adding && styles.cartButtonDisabled,
           ]}
           accessibilityRole="button"
+          accessibilityState={{ disabled: adding }}
           accessibilityLabel={`Add ${product.title} to cart`}
         >
           <Ionicons
