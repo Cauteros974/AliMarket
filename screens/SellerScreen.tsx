@@ -118,6 +118,13 @@ export default function SellerScreen({navigation, route}: Props) {
                                 </View>
 
                                 <View style={styles.statDivider} />
+
+                                <View style={styles.statItem}>
+                                    <Text style={styles.statValue}>
+                                        {seller.sales.toLocaleString("en-US")}
+                                    </Text>
+                                    <Text style={styles.statLabel}>Sales</Text>
+                                </View>
                             </View>
                         </View>
                     </View>
