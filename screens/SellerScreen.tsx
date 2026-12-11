@@ -151,7 +151,23 @@ export default function SellerScreen({navigation, route}: Props) {
                                     Explore everything from this store
                                 </Text>
                             </View>
+
+                            <View style={styles.productCount}>
+                                <Text style={styles.productCountText}>
+                                    {sellerProducts.length}
+                                </Text>
+                            </View>
                         </View>
+                    </View>
+                }
+
+                ListEmptyComponent={
+                    <View>
+                        <Ionicons 
+                            name="cube-outline"
+                            size={30}
+                            color={colors.muted}
+                        />
                     </View>
                 }
 
