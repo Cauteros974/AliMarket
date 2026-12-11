@@ -107,6 +107,14 @@ export default function SellerScreen({navigation, route}: Props) {
                             </Text>
 
                             <View style={styles.divider} />
+
+                            <View style={styles.statsRow}>
+                                <View style={styles.statItem}>
+                                    <Text style={styles.statValue}>
+                                        {sellerProducts.length}
+                                    </Text>
+                                </View>
+                            </View>
                         </View>
                     </View>
                 }
