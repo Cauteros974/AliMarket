@@ -31,7 +31,8 @@
       "expo-asset",
       "expo-font",
       "expo-status-bar",
-      "expo-observe"
+      "expo-observe",
+      "expo-splash-screen"
     ]
   }
 }
