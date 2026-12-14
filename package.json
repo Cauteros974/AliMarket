@@ -9,6 +9,8 @@
     "web": "expo start --web"
   },
   "dependencies": {
+    "22": "^0.0.0",
+    "@expo/metro-runtime": "~58.0.19",
     "@expo/vector-icons": "^15.0.3",
     "@react-native-async-storage/async-storage": "2.2.0",
     "@react-navigation/bottom-tabs": "^7.18.8",
@@ -31,7 +33,7 @@
     "react-native-safe-area-context": "~5.11.1",
     "react-native-screens": "~4.31.0",
     "react-native-svg": "15.16.0",
-    "react-native-web": "^0.21.0",
+    "react-native-web": "^0.21.4",
     "scripts": "^0.1.0",
     "zod": "^3.25.76",
     "zustand": "^5.0.14"
